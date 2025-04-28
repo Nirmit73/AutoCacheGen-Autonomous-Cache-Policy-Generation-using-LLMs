@@ -190,22 +190,20 @@ def orchestrate():
             lines.pop()
         code=""
         code="\n".join(lines).rstrip() + "\n"
-        # Save candidate policy
+        
         cand_filename=f"candidate{iteration+34}.cc"
         cand_path=os.path.join(ex_dir, cand_filename)
         with open(cand_path, "w") as f:
             f.write(code)
         print(f"Generated {cand_filename}")
 
-        # Run the provided script to compile & simulate
         run_sh=os.path.join(ex_dir, "run_candidate.sh")
         print(f"Running: {run_sh} for candidate{iteration+34}")
         subprocess.run(["bash", run_sh, str(iteration+34)], check=True)
 
-        # Parse the correct simulation output file
         sim_out=os.path.join(ex_dir, f"simulation_output{iteration+34}.txt")
         metrics=get_output(sim_out)
-        print("Metrics:", metrics)  # now shows all four line‐items
+        print("Metrics:", metrics) 
 
         
         store_if_best(code, metrics["total_hit"])
